@@ -1,6 +1,8 @@
 # Lens & Whisker — Microscopic Cat Card Duel
 
 [![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![make.fun rank](https://make.fun/badge/best-card-game-20261218-0000/matildabenocular/lens-and-whisker/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+[![make.fun reward](https://make.fun/badge/best-card-game-20261218-0000/matildabenocular/lens-and-whisker/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
 
 A complete original card game that plays offline in a desktop browser:
 duel Professor Miso across 3 lanes of a petri dish with 25 illustrated
