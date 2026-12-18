@@ -139,7 +139,7 @@ export function showCombo(label, who) {
   const sub = {
     "PAIR BOND": "+1 ATK to the bonded pair",
     "FULL SPECTRUM": "+1 ATK to every cat",
-    "ROYAL COLONY": "+2 ATK and draw a card",
+    "ROYAL COLONY": "+2 ATK, draw 1 — stacks to +3",
   }[label] ?? "";
   banner.innerHTML = `${label}<small>${who === "player" ? "your" : "rival"} combo · ${sub}</small>`;
   banner.classList.remove("hidden");

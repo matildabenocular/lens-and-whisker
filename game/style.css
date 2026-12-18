@@ -4,7 +4,7 @@
   --ink:#eaf6f3; --dim:#9fc4bd; --teal:#0b2e35; --teal2:#0e3d45;
   --amber:#ffb648; --amber2:#ff8a3d; --pink:#ff6b9d;
   --lens:#39d5e8; --spore:#7ee787; --ember:#ff9a3d; --void:#c792ff;
-  --card-w:118px; --card-h:164px;
+  --card-w:124px; --card-h:174px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
@@ -116,14 +116,14 @@ body{
 /* ---------- table ---------- */
 #table{position:relative;width:100%;flex:1;min-height:0}
 .petri-rim{position:absolute;inset:2% 1.5%;border-radius:50%/46%;
-  background:radial-gradient(ellipse at 50% 42%,rgba(94,209,183,.20),rgba(20,90,96,.30) 55%,rgba(6,40,48,.55) 82%);
+  background:radial-gradient(ellipse at 50% 42%,rgba(94,209,183,.30),rgba(20,90,96,.38) 55%,rgba(6,40,48,.55) 82%);
   border:3px solid rgba(190,240,225,.28);
   box-shadow:inset 0 0 90px rgba(0,0,0,.55),inset 0 14px 40px rgba(190,240,225,.14),0 26px 60px rgba(0,0,0,.45)}
 .hand-row{display:flex;justify-content:center;align-items:flex-end;position:relative;z-index:3}
-.rival-hand{height:56px;align-items:flex-start;margin-top:2px}
+.rival-hand{height:54px;align-items:flex-start;margin-top:2px}
 #lanes{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);
-  display:flex;gap:26px;z-index:2}
-.lane{display:flex;flex-direction:column;align-items:center;gap:10px}
+  display:flex;gap:20px;z-index:2}
+.lane{display:flex;flex-direction:column;align-items:center;gap:7px}
 .slot{
   width:calc(var(--card-w) + 14px);height:calc(var(--card-h) + 14px);border-radius:20px;
   border:2.5px dashed rgba(190,240,225,.30);background:rgba(4,30,36,.38);
@@ -135,14 +135,16 @@ body{
 @keyframes pulseSlot{50%{box-shadow:0 0 0 6px rgba(255,182,72,.18),0 0 44px rgba(255,182,72,.6)}}
 .lane-vs{font-weight:900;color:rgba(255,182,72,.75);letter-spacing:2px;font-size:13px}
 #combo-banner{
-  position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-3deg);z-index:9;
-  font-size:40px;font-weight:900;letter-spacing:2px;color:#fff;text-align:center;pointer-events:none;
+  position:absolute;left:50%;top:45%;padding:8px 30px 10px;border-radius:999px;
+  background:rgba(4,26,32,.82);border:2.5px solid var(--amber);
+  box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 34px rgba(255,182,72,.45);transform:translate(-50%,-50%) rotate(-3deg);z-index:9;
+  font-size:40px;font-weight:900;letter-spacing:2px;color:#fff;white-space:nowrap;text-align:center;pointer-events:none;
   text-shadow:0 3px 0 #a34d00,0 10px 34px rgba(0,0,0,.65);animation:comboPop .55s cubic-bezier(.2,1.6,.4,1)}
 #combo-banner small{display:block;font-size:17px;letter-spacing:3px;color:var(--amber)}
 @keyframes comboPop{0%{transform:translate(-50%,-50%) rotate(-3deg) scale(.4);opacity:0}
   100%{transform:translate(-50%,-50%) rotate(-3deg) scale(1);opacity:1}}
-#log-line{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:4;
-  color:#cfe9e2;font-weight:700;font-size:15.5px;text-shadow:0 2px 8px #000;white-space:nowrap}
+#log-line{position:absolute;left:22px;bottom:6px;z-index:4;max-width:330px;white-space:normal;line-height:1.35;
+  color:#cfe9e2;font-weight:700;font-size:15.5px;text-shadow:0 2px 8px #000}
 
 /* ---------- cards ---------- */
 .card{
@@ -159,22 +161,22 @@ body{
 .card .shine{position:absolute;inset:0;border-radius:12px;pointer-events:none;
   background:linear-gradient(125deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 38%)}
 .card-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.cost{width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+.cost{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-weight:900;font-size:16px;color:#05303a;
   background:radial-gradient(circle at 35% 30%,#d9fbff,#39d5e8 65%,#12879c);
   border:2px solid #e8fdff;box-shadow:0 3px 8px rgba(0,0,0,.45)}
-.suit-badge{font-weight:900;font-size:12px;letter-spacing:1px;padding:3px 8px;border-radius:999px;
+.suit-badge{font-weight:900;font-size:13px;letter-spacing:1px;padding:3px 8px;border-radius:999px;
   background:rgba(0,0,0,.42);border:1.5px solid rgba(255,255,255,.55)}
-.card-art{height:52px;margin:3px 2px 2px;border-radius:9px;overflow:hidden;position:relative;
+.card-art{height:60px;margin:3px 2px 2px;border-radius:9px;overflow:hidden;position:relative;
   background:radial-gradient(circle at 50% 88%,rgba(255,255,255,.38),rgba(0,0,0,.16) 72%);
   border:1.5px solid rgba(255,255,255,.5)}
 .card-art svg{width:100%;height:100%}
-.card-name{font-weight:900;font-size:12px;text-align:center;letter-spacing:0;
+.card-name{font-weight:900;font-size:12.5px;text-align:center;letter-spacing:0;
   text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden}
-.card-effect{font-size:10px;text-align:center;color:#eafff8;opacity:.94;line-height:1.25;min-height:23px;padding:0 2px}
+.card-effect{font-size:11px;text-align:center;color:#eafff8;opacity:.94;line-height:1.25;min-height:23px;padding:0 2px}
 .card-stats{position:absolute;left:6px;right:6px;bottom:6px;display:flex;justify-content:space-between;z-index:2}
-.stat{width:31px;height:31px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-weight:900;font-size:16px;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.stat{width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:18px;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.5)}
 .stat.atk{background:radial-gradient(circle at 35% 30%,#ffe2a8,#ff9a3d 65%,#c85a00);color:#4a2400}
 .stat.hp{background:radial-gradient(circle at 35% 30%,#ffc2d4,#ff5d8f 65%,#c2184f);color:#fff}
 .stat.buffed{outline:2.5px solid #7ee787;outline-offset:1px}
@@ -183,20 +185,20 @@ body{
   background:rgba(10,60,80,.85);border:1.5px solid var(--lens);color:#c9f6ff;
   padding:1px 7px;border-radius:999px}
 .card-back{
-  width:50px;height:70px;border-radius:10px;margin:0 -14px;flex:none;
+  width:48px;height:66px;border-radius:10px;margin:0 -10px;flex:none;
   background:
     radial-gradient(circle at 50% 42%,rgba(255,226,154,.9) 0 12%,transparent 13%),
     repeating-radial-gradient(circle at 50% 42%,#175d68 0 9px,#0e4350 9px 18px);
   border:2.5px solid #d9b36c;box-shadow:0 10px 22px rgba(0,0,0,.5);
   display:flex;align-items:center;justify-content:center;font-size:26px;
 }
-.player-hand{height:190px;align-items:flex-end;padding-bottom:8px}
-.player-hand .card{margin:0 -16px;transform-origin:50% 130%;cursor:pointer}
+.player-hand{height:196px;align-items:flex-end;padding-bottom:12px}
+.player-hand .card{margin:0 -6px;transform-origin:50% 130%;cursor:pointer}
 .player-hand .card.playable:hover{transform:translateY(-26px) rotate(0deg) scale(1.1)!important;z-index:8;
   box-shadow:0 26px 44px rgba(0,0,0,.65),0 0 26px rgba(255,182,72,.55)}
 .player-hand .card.selected{transform:translateY(-34px) rotate(0deg) scale(1.12)!important;z-index:9;
   outline:3.5px solid var(--amber);outline-offset:2px}
-.player-hand .card.unaffordable{filter:grayscale(.75) brightness(.62);cursor:default}
+.player-hand .card.unaffordable{filter:grayscale(.55) brightness(.78);cursor:default}
 .slot .card{cursor:default}
 .card.dealt{animation:dealIn .5s cubic-bezier(.2,1.4,.4,1) backwards}
 @keyframes dealIn{0%{transform:translateY(-70px) rotate(-9deg) scale(.7);opacity:0}}

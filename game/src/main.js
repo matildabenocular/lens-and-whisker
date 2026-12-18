@@ -214,21 +214,24 @@ function shotScene(name) {
     state[who].lanes[lane] = { ...card, uid: 9000 + lane * 10 + (who === "rival" ? 1 : 0), hpNow, shield, justPlayed: false };
   };
   if (name === "battle" || name === "combo") {
-    state.round = 4;
-    state.player.hp = 24; state.rival.hp = 19;
-    state.player.focus = 4; state.player.focusCap = 6;
-    state.rival.focus = 2; state.rival.focusCap = 6;
+    state.round = 6;
+    state.player.hp = 24; state.rival.hp = 11;
+    state.player.focus = 8; state.player.focusCap = 8;
+    state.rival.focus = 3; state.rival.focusCap = 8;
+    state.player.deck = state.player.deck.slice(0, 18);
+    state.rival.deck = state.rival.deck.slice(0, 17);
     place("rival", 0, "Madame Umbra", 3);
     place("rival", 1, "Broccoli Baron", 6, 2);
     place("rival", 2, "Chili Whisker", 2);
     place("player", 0, "Prism Paw", 3);
     place("player", 1, "Captain Focus", 4);
     if (name === "combo") place("player", 2, "Dewdrop Diva", 3);
-    state.player.hand = ["Solar Furnace", "Nurse Nettle", "Pip the Speck", "Gravity Gremlin", "Toast"]
+    state.player.hand = ["The Observer", "Grandma Mycelia", "Solar Furnace", "Event Horizon", "Toast"]
       .map((n, i) => ({ ...byName(n), uid: 9100 + i }));
-    state.rival.hand = state.rival.hand.slice(0, 4);
-    log(name === "combo" ? "ROYAL COLONY! Three Lens cats reign." : "Round 4 — your cats hold the dish…");
-    ui.hint = name === "combo" ? "Royal Colony: +2 ATK and draw a card!" : "Pick a card, then a glowing lane";
+    state.rival.hand = state.rival.hand.slice(0, 5);
+    ui.selected = 2;
+    log(name === "combo" ? "ROYAL COLONY! Three Lens cats reign — +3 ATK each, draw 1." : "Round 6 — your cats hold the dish…");
+    ui.hint = name === "combo" ? "Royal Colony stacks with Full Spectrum: +3 ATK, draw 1!" : "Solar Furnace: choose a glowing lane (Q / W / E)";
     paint();
     if (name === "combo") showCombo("ROYAL COLONY", "player");
   } else if (name === "victory") {

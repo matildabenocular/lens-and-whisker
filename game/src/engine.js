@@ -1,6 +1,10 @@
 // Pure game rules for Lens & Whisker. No DOM here: main.js renders state,
-// ai.js picks rival moves, and this module resolves every rule.
+// ai.js picks rival moves, and this module resolves every rule. The layered
+// suit combos (Pair Bond / Full Spectrum / Royal Colony) live in combos.js.
 import { buildDeck } from "./cards.js";
+import { comboFor } from "./combos.js";
+
+export { comboFor };
 
 export const DIFFICULTIES = {
   kitten:    { rivalHp: 24, rivalName: "Kitten Miso",    aiSkill: 0.35 },
@@ -57,26 +61,6 @@ export function startRound(state) {
     side.focusDebt = 0;
   }
   state.phase = "player";
-}
-
-// Combo bonuses for one side's board, recomputed from scratch so the UI
-// and combat always agree. Returns {atkBonus per lane, label|null}.
-export function comboFor(side) {
-  const cats = side.lanes.filter(Boolean);
-  const bonus = [0, 0, 0];
-  if (cats.length === 0) return { bonus, label: null };
-  const bySuit = {};
-  side.lanes.forEach((c, i) => { if (c) (bySuit[c.suit] ??= []).push(i); });
-  let label = null;
-  for (const lanes of Object.values(bySuit)) {
-    if (lanes.length === 3) { lanes.forEach((i) => bonus[i] += 2); label = "ROYAL COLONY"; }
-    else if (lanes.length === 2) { lanes.forEach((i) => bonus[i] += 1); label ??= "PAIR BOND"; }
-  }
-  if (cats.length === 3) {
-    side.lanes.forEach((c, i) => { if (c) bonus[i] += 1; });
-    label = label === "ROYAL COLONY" ? label : "FULL SPECTRUM";
-  }
-  return { bonus, label };
 }
 
 export function effectiveAtk(side, lane) {
